@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A LIVE - Operator</title><link rel="stylesheet" href="base.css">
+<style>
+body{font-family:system-ui,sans-serif;padding:16px;max-width:980px;margin:auto}
+h1{font-family:Impact,sans-serif;font-size:2rem;font-weight:400}h1 i{color:var(--ac);font-style:normal}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
+.c{background:#15151a;border:1px solid #2a2a33;border-top:3px solid var(--ac);padding:12px;border-radius:6px}
+.c h3{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cy);margin-bottom:8px}
+input,textarea{width:100%;background:#0a0a0c;border:1px solid #333;color:#fff;padding:8px;border-radius:4px;margin-bottom:6px;font:inherit}
+input[type=color]{height:36px;padding:2px}
+button{background:var(--ac);color:#fff;border:0;padding:8px 12px;border-radius:4px;font-weight:700;cursor:pointer;margin:0 4px 4px 0}
+button.s{background:#2a2a33}.r{display:flex;gap:6px;flex-wrap:wrap}
+#pin{position:fixed;inset:0;background:#0a0a0c;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#pin input{width:240px;text-align:center}.st{font-size:.85rem;opacity:.8}
+</style></head><body>
+<div id="pin"><h1>A <i>LIVE</i> OPERATOR</h1><input id="pi" type="password" placeholder="PIN operator"><button onclick="go()">MASUK</button></div>
+<h1>A <i>LIVE</i> · Operator</h1>
+<p class="st">Viewer: <b id="vc">0</b> · Status: <b id="stt">-</b> · <a style="color:var(--cy)" href="index.html" target="_blank">Buka halaman penonton</a></p>
+<div class="g">
+<div class="c"><h3>Video YouTube</h3><input id="vu" placeholder="Tempel link YouTube">
+ <div class="r"><button onclick="load()">Muat &amp; Putar</button><button class="s" onclick="clr()">Hentikan siaran</button></div>
+ <div class="r"><button class="s" onclick="play(1)">▶ Play</button><button class="s" onclick="play(0)">❚❚ Pause</button><button class="s" onclick="skip(-10)">-10s</button><button class="s" onclick="skip(10)">+10s</button></div>
+ <input id="sk" placeholder="Lompat ke (mm:ss atau detik)"><button class="s" onclick="seek()">Lompat</button></div>
+<div class="c"><h3>Intro</h3><input id="i1" placeholder="Judul (cth: A LIVE)" value="A LIVE"><input id="i2" placeholder="Subjudul" value="ADO SPECIAL BROADCAST"><input id="i3" type="number" value="6" min="2" max="30" title="Durasi detik">
+ <button onclick="intro()">Putar Intro</button><button class="s" onclick="U({'intro/dur':0})">Sembunyikan</button></div>
+<div class="c"><h3>Telop (teks besar ala variety)</h3><input id="l1" placeholder="Judul"><input id="l2" placeholder="Subjudul">
+ <button onclick="lt(1)">Tampilkan</button><button class="s" onclick="U({'lt/on':false})">Sembunyikan</button></div>
+<div class="c"><h3>Teks Berjalan (ticker)</h3><textarea id="t1" rows="2" placeholder="Teks berjalan di bawah layar"></textarea><input id="t2" type="number" value="20" title="Durasi putaran (detik, makin kecil makin cepat)">
+ <button onclick="tk(1)">Tampilkan</button><button class="s" onclick="U({'tk/on':false})">Sembunyikan</button></div>
+<div class="c"><h3>速報 Berita kilat (bar di atas)</h3><input id="b1" placeholder="Cth: Ado akan tampil sebentar lagi">
+ <button onclick="bn(1)">Tampilkan</button><button class="s" onclick="U({'bn/on':false})">Sembunyikan</button></div>
+<div class="c"><h3>Tampilan</h3><input id="s1" placeholder="Nama channel (pojok kanan atas)"><input id="s4" placeholder="Judul acara (di samping logo)"><label>Warna aksen</label><input id="s2" type="color" value="#e8112d">
+ <label><input id="s3" type="checkbox" checked style="width:auto"> Tampilkan badge 生放送</label><br><button onclick="sett()">Simpan</button></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script><script src="alive.js"></script>
+<script>
+function go(){if($('pi').value===window.OPERATOR_PIN){$('pin').remove();sessionStorage.p=1}else alert('PIN salah')}
+if(sessionStorage.p)$('pin').remove();
+let st={};const AT=firebase.database.ServerValue.TIMESTAMP;
+const U=o=>S.update(o);
+S.on('value',s=>{st=s.val()||{};theme(st.st);$('stt').textContent=st.videoId?(st.playing?'Memutar ':'Jeda ')+st.videoId+' @'+Math.floor(curPos(st))+'s':'Off air'});
+db.ref('alive/viewers').on('value',s=>$('vc').textContent=s.numChildren());
+function load(){const id=ytId($('vu').value);if(!id)return alert('Link YouTube tidak valid');U({videoId:id,pos:0,playing:true,at:AT})}
+function clr(){U({videoId:null,playing:false})}
+function play(p){U({pos:curPos(st),playing:!!p,at:AT})}
+function skip(d){U({pos:Math.max(0,curPos(st)+d),at:AT})}
+function seek(){const v=$('sk').value.trim().split(':').map(Number);const t=v.length==2?v[0]*60+v[1]:v[0];if(isNaN(t))return;U({pos:t,at:AT})}
+function intro(){U({intro:{title:$('i1').value,sub:$('i2').value,dur:+$('i3').value||6,at:AT}})}
+function lt(){U({lt:{on:true,title:$('l1').value,sub:$('l2').value}})}
+function tk(){U({tk:{on:true,text:$('t1').value,speed:+$('t2').value||20}})}
+function bn(){U({bn:{on:true,text:$('b1').value}})}
+function sett(){U({st:{channel:$('s1').value,prog:$('s4').value,accent:$('s2').value,live:$('s3').checked}})}
+</script></body></html>
