@@ -62,9 +62,13 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh;ove
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 let P=null,ready=false,st=null,vid=null,entered=false,introT=null;
-function onYouTubeIframeAPIReady(){P=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{controls:0,disablekb:1,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3},events:{onReady:()=>{ready=true;sync()}}})}
+function onYouTubeIframeAPIReady(){if(P)return;P=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{controls:0,disablekb:1,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3},events:{onReady:()=>{ready=true;sync()},onError:e=>{$('off').style.display='flex';msg('Video tidak bisa diputar (kode '+e.data+'). Kode 101/150 = embed dimatikan, 153 = buka lewat https bukan file://')}}})}
 $('enter').onclick=()=>{entered=true;$('enter').remove();sync()};
-S.on('value',s=>{st=s.val()||{};ui();sync()});
+const msg=t=>$('offt').textContent=t;
+if(location.protocol==='file:')msg('Buka lewat http/https (GitHub Pages), bukan file://');
+db.ref('.info/connected').on('value',s=>{if(!st)msg(s.val()?'Terhubung · menunggu operator':'Menghubungkan ke server…')});
+setTimeout(()=>{if(!st)msg('Gagal terhubung. Cek databaseURL di firebase-config.js')},8000);
+S.on('value',s=>{st=s.val()||{};ui();sync()},e=>msg('Error '+e.code+' · cek rules Firebase'));
 const T=(e,t)=>{e.textContent=t||'';e.dataset.t=t||'';e.style.display=t?'block':'none'};
 setInterval(()=>$('clk').textContent=new Date(now()).toTimeString().slice(0,8),500);
 function ui(){
@@ -88,5 +92,6 @@ function sync(){
  else{if(ps===1)P.pauseVideo();if(Math.abs(cur-tgt)>1)P.seekTo(tgt,true)}
 }
 setInterval(sync,3000);
+if(window.YT&&YT.Player)onYouTubeIframeAPIReady();
 const me=db.ref('alive/viewers').push();me.onDisconnect().remove();me.set(true);
 </script></body></html>

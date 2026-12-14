@@ -1,10 +1,11 @@
-// Ganti dengan config dari Firebase Console > Project settings > Your apps > Web app
 window.FIREBASE_CONFIG = {
-  apiKey: "ISI_API_KEY",
-  authDomain: "PROJECT-ID.firebaseapp.com",
-  databaseURL: "https://PROJECT-ID-default-rtdb.firebaseio.com",
-  projectId: "PROJECT-ID",
-  appId: "ISI_APP_ID"
+  apiKey: "AIzaSyDn92xENOS8WKhYm8tDpA_nJyvpcgr4ATU",
+  authDomain: "f-video-33fee.firebaseapp.com",
+  databaseURL: "https://f-video-33fee-default-rtdb.firebaseio.com", // cek di Firebase Console > Realtime Database
+  projectId: "f-video-33fee",
+  storageBucket: "f-video-33fee.firebasestorage.app",
+  messagingSenderId: "1028915955321",
+  appId: "1:1028915955321:web:47c986dcb412b9c06f76a8"
 };
 // PIN untuk masuk halaman operator
 window.OPERATOR_PIN = "ado2026";

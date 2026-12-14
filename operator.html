@@ -15,7 +15,7 @@ button.s{background:#2a2a33}.r{display:flex;gap:6px;flex-wrap:wrap}
 </style></head><body>
 <div id="pin"><h1>A <i>LIVE</i> OPERATOR</h1><input id="pi" type="password" placeholder="PIN operator"><button onclick="go()">MASUK</button></div>
 <h1>A <i>LIVE</i> · Operator</h1>
-<p class="st">Viewer: <b id="vc">0</b> · Status: <b id="stt">-</b> · <a style="color:var(--cy)" href="index.html" target="_blank">Buka halaman penonton</a></p>
+<p class="st">Server: <b id="cn">...</b> · Viewer: <b id="vc">0</b> · Status: <b id="stt">-</b> · <a style="color:var(--cy)" href="index.html" target="_blank">Buka halaman penonton</a></p>
 <div class="g">
 <div class="c"><h3>Video YouTube</h3><input id="vu" placeholder="Tempel link YouTube">
  <div class="r"><button onclick="load()">Muat &amp; Putar</button><button class="s" onclick="clr()">Hentikan siaran</button></div>
@@ -39,7 +39,8 @@ button.s{background:#2a2a33}.r{display:flex;gap:6px;flex-wrap:wrap}
 function go(){if($('pi').value===window.OPERATOR_PIN){$('pin').remove();sessionStorage.p=1}else alert('PIN salah')}
 if(sessionStorage.p)$('pin').remove();
 let st={};const AT=firebase.database.ServerValue.TIMESTAMP;
-const U=o=>S.update(o);
+const U=o=>S.update(o).catch(e=>alert('Gagal menulis: '+e.code+'\nCek rules dan databaseURL'));
+db.ref('.info/connected').on('value',s=>$('cn').textContent=s.val()?'Terhubung':'TERPUTUS');
 S.on('value',s=>{st=s.val()||{};theme(st.st);$('stt').textContent=st.videoId?(st.playing?'Memutar ':'Jeda ')+st.videoId+' @'+Math.floor(curPos(st))+'s':'Off air'});
 db.ref('alive/viewers').on('value',s=>$('vc').textContent=s.numChildren());
 function load(){const id=ytId($('vu').value);if(!id)return alert('Link YouTube tidak valid');U({videoId:id,pos:0,playing:true,at:AT})}
