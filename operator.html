@@ -2,8 +2,8 @@
 <title>A LIVE · 放送センター Operator</title><link rel="stylesheet" href="base.css">
 <style>
 body{background:#0b1220 radial-gradient(#16213b 1px,transparent 1px) 0 0/22px 22px;font-weight:700;min-height:100vh;color:#e8edf7}
-.lg{height:54px;display:block}
-header{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 18px;background:linear-gradient(#18274a,#0d1630);border-bottom:3px solid var(--ac);position:sticky;top:0;z-index:5}
+.lg{height:68px;display:block}
+header{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 18px;background:repeating-linear-gradient(115deg,#0000 0 26px,#ffffff0a 26px 52px),linear-gradient(#1f3466,#0d1630);border-bottom:5px solid var(--ac);box-shadow:0 5px 0 #fff,0 8px 0 var(--cy);position:sticky;top:0;z-index:5}
 header .sp{flex:1}
 .lamp{display:flex;align-items:center;gap:8px;background:#060b16;border:1px solid #2a3a5e;padding:6px 12px;font-size:.82rem;letter-spacing:.08em}
 .lamp i{width:12px;height:12px;border-radius:50%;background:#3a4560}
@@ -34,31 +34,31 @@ button.s{background:linear-gradient(#3a476a,#232d47)}
 #pin .lg{height:90px}#pin input{width:260px;text-align:center}
 a{color:var(--cy)}
 </style></head><body>
-<div id="pin"><svg class="lg" viewBox="0 0 330 90" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="78" height="78" fill="#e8112d" stroke="#fff" stroke-width="4"/><text x="22" y="68" font-size="66" font-weight="900" fill="#fff" font-family="Impact,Arial Black,sans-serif">A</text><circle cx="72" cy="20" r="6" fill="#fff"/><text x="100" y="54" font-size="50" font-weight="900" fill="#fff" font-family="Impact,Arial Black,sans-serif">LIVE</text><text x="102" y="78" font-size="13" letter-spacing="5" fill="#19e3d6" font-family="Arial,sans-serif" font-weight="700">エーライブ · BROADCAST</text></svg>
-<small style="letter-spacing:.3em;opacity:.7">放送センター · OPERATOR</small><input id="pi" type="password" placeholder="PIN operator"><button onclick="go()">MASUK</button></div>
-<header><svg class="lg" viewBox="0 0 330 90" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="78" height="78" fill="#e8112d" stroke="#fff" stroke-width="4"/><text x="22" y="68" font-size="66" font-weight="900" fill="#fff" font-family="Impact,Arial Black,sans-serif">A</text><circle cx="72" cy="20" r="6" fill="#fff"/><text x="100" y="54" font-size="50" font-weight="900" fill="#fff" font-family="Impact,Arial Black,sans-serif">LIVE</text><text x="102" y="78" font-size="13" letter-spacing="5" fill="#19e3d6" font-family="Arial,sans-serif" font-weight="700">エーライブ · BROADCAST</text></svg>
+<div id="pin"><svg class="lg" viewBox="0 0 245 90" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="78" height="78" fill="#e8112d" stroke="#fff" stroke-width="4"/><text x="22" y="68" font-size="66" font-weight="900" fill="#fff" font-family="Impact,Arial Black,sans-serif">A</text><circle cx="72" cy="20" r="6" fill="#fff"/><text x="100" y="54" font-size="50" font-weight="900" fill="#fff" font-family="Impact,Arial Black,sans-serif">LIVE</text></svg>
+<input id="pi" type="password" placeholder="PIN operator"><button onclick="go()">MASUK</button></div>
+<header><svg class="lg" viewBox="0 0 245 90" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="78" height="78" fill="#e8112d" stroke="#fff" stroke-width="4"/><text x="22" y="68" font-size="66" font-weight="900" fill="#fff" font-family="Impact,Arial Black,sans-serif">A</text><circle cx="72" cy="20" r="6" fill="#fff"/><text x="100" y="54" font-size="50" font-weight="900" fill="#fff" font-family="Impact,Arial Black,sans-serif">LIVE</text></svg>
 
  <div class="lamp" id="onair"><i></i>ON AIR</div><div class="lamp" id="svr"><i></i>SERVER <b id="cn">...</b></div><div class="lamp"><i style="background:#19e3d6"></i>PENONTON <b id="vc">0</b></div>
  <div class="sp"></div><a href="index.html" target="_blank">▶ Halaman penonton</a><div id="clk">--:--:--</div></header>
 <div class="m">
 <div class="col">
- <div class="p"><h3><em>PGM</em>モニター · Layar siaran</h3><div class="b"><div class="mon"><span>PROGRAM</span><iframe src="index.html"></iframe></div><p style="margin-top:8px;font-size:.85rem">Status: <b id="stt">-</b></p></div></div>
- <div class="p"><h3><em>映像</em>VIDEO · Link YouTube</h3><div class="b"><input id="vu" placeholder="Tempel link YouTube di sini">
+ <div class="p"><h3><em>PGM</em>モニター</h3><div class="b"><div class="mon"><span>PROGRAM</span><iframe src="index.html"></iframe></div><p style="margin-top:8px;font-size:.85rem">Status: <b id="stt">-</b></p></div></div>
+ <div class="p"><h3><em>映像</em>VIDEO</h3><div class="b"><input id="vu" placeholder="Tempel link YouTube di sini">
   <div class="r"><button onclick="load()">▶ MUAT &amp; PUTAR</button><button class="s" onclick="clr()">■ AKHIRI SIARAN</button></div>
   <div class="r"><button class="s" onclick="play(1)">▶ Play</button><button class="s" onclick="play(0)">❚❚ Pause</button><button class="s" onclick="skip(-10)">« -10s</button><button class="s" onclick="skip(10)">+10s »</button></div>
   <input id="sk" placeholder="Lompat ke (mm:ss atau detik)"><button class="s" onclick="seek()">LOMPAT</button></div></div>
 </div>
 <div class="col">
- <div class="p"><h3><em>OP</em>オープニング · Intro</h3><div class="b"><input id="i1" placeholder="Judul" value="A LIVE"><input id="i2" placeholder="Subjudul" value="ADO SPECIAL BROADCAST"><input id="i3" type="number" value="6" min="2" max="30" title="Durasi detik">
+ <div class="p"><h3><em>OP</em>オープニング</h3><div class="b"><input id="i1" placeholder="Judul" value="A LIVE"><input id="i2" placeholder="Subjudul" value="ADO SPECIAL BROADCAST"><input id="i3" type="number" value="6" min="2" max="30" title="Durasi detik">
   <button onclick="intro()">▶ PUTAR INTRO</button><button class="s" onclick="U({'intro/dur':0})">SEMBUNYIKAN</button></div></div>
- <div class="p"><h3><em>テロップ</em>TELOP · Teks besar</h3><div class="b"><input id="l1" placeholder="Judul telop"><input id="l2" placeholder="Subjudul (kuning)">
+ <div class="p"><h3><em>テロップ</em>TELOP</h3><div class="b"><input id="l1" placeholder="Judul telop"><input id="l2" placeholder="Subjudul (kuning)">
   <button onclick="lt(1)">TAMPILKAN</button><button class="s" onclick="U({'lt/on':false})">SEMBUNYIKAN</button></div></div>
- <div class="p"><h3><em>速報</em>BREAKING · Berita kilat</h3><div class="b"><input id="b1" placeholder="Cth: Ado akan tampil sebentar lagi">
+ <div class="p"><h3><em>速報</em>BREAKING</h3><div class="b"><input id="b1" placeholder="Cth: Ado akan tampil sebentar lagi">
   <button onclick="bn(1)">TAMPILKAN</button><button class="s" onclick="U({'bn/on':false})">SEMBUNYIKAN</button></div></div>
- <div class="p"><h3><em>NEWS</em>TICKER · Teks berjalan</h3><div class="b"><textarea id="t1" rows="2" placeholder="Teks berjalan di bawah layar"></textarea><input id="t2" type="number" value="20" title="Durasi putaran (detik, makin kecil makin cepat)">
+ <div class="p"><h3><em>NEWS</em>TICKER</h3><div class="b"><textarea id="t1" rows="2" placeholder="Teks berjalan di bawah layar"></textarea><input id="t2" type="number" value="20" title="Durasi putaran (detik, makin kecil makin cepat)">
   <button onclick="tk(1)">TAMPILKAN</button><button class="s" onclick="U({'tk/on':false})">SEMBUNYIKAN</button></div></div>
- <div class="p"><h3><em>設定</em>SETTING · Tampilan</h3><div class="b"><input id="s1" placeholder="Nama channel (logo kiri atas)"><input id="s4" placeholder="Judul acara (di bawah logo)"><label>Warna aksen</label><input id="s2" type="color" value="#e8112d">
-  <label><input id="s3" type="checkbox" checked style="width:auto;margin-right:6px">Tampilkan badge 生放送</label><br><br><button onclick="sett()">SIMPAN</button></div></div>
+ <div class="p"><h3><em>設定</em>SETTING</h3><div class="b"><input id="s1" placeholder="Nama channel (logo kiri atas)"><input id="s4" placeholder="Judul acara (di bawah logo)"><label>Warna aksen</label><input id="s2" type="color" value="#e8112d">
+  <label><input id="s5" type="checkbox" checked style="width:auto;margin-right:6px">Mode bingkai TV (video dalam bingkai)</label><br><label><input id="s3" type="checkbox" checked style="width:auto;margin-right:6px">Tampilkan badge 生放送</label><br><br><button onclick="sett()">SIMPAN</button></div></div>
 </div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -81,5 +81,5 @@ function intro(){U({intro:{title:$('i1').value,sub:$('i2').value,dur:+$('i3').va
 function lt(){U({lt:{on:true,title:$('l1').value,sub:$('l2').value}})}
 function tk(){U({tk:{on:true,text:$('t1').value,speed:+$('t2').value||20}})}
 function bn(){U({bn:{on:true,text:$('b1').value}})}
-function sett(){U({st:{channel:$('s1').value,prog:$('s4').value,accent:$('s2').value,live:$('s3').checked}})}
+function sett(){U({st:{channel:$('s1').value,prog:$('s4').value,accent:$('s2').value,live:$('s3').checked,frame:$('s5').checked}})}
 </script></body></html>

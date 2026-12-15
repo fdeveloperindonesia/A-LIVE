@@ -8,7 +8,9 @@ html,body{height:100%;overflow:hidden;background:#000}
 #stage{position:relative;width:min(100cqw,177.78cqh);aspect-ratio:16/9;background:#000;overflow:hidden;font-weight:900;container-type:inline-size}
 body.fs{overflow:hidden}body.fs #wrap{position:fixed;inset:0;z-index:50}
 @media (orientation:portrait){body.fs #wrap{inset:auto;top:0;left:0;width:100dvh;height:100vw;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}}
-#yt{position:absolute;inset:-8%;pointer-events:none}#yt iframe{width:100%;height:100%;pointer-events:none}
+#yt{position:absolute;inset:-8%;pointer-events:none}
+#vw{position:absolute;overflow:hidden;background:#000}
+#stage:not(.fr) #vw{inset:0}#stage:not(.fr) #bgd,#stage:not(.fr) #side{display:none}#yt iframe{width:100%;height:100%;pointer-events:none}
 .ov{position:absolute;inset:0;pointer-events:none}
 #vg{background:linear-gradient(#000c,#0000 18%),linear-gradient(#0000 78%,#000c)}
 #off{background:linear-gradient(90deg,#c0c0c0 0 14.28%,#c0c000 0 28.56%,#00c0c0 0 42.84%,#00c000 0 57.12%,#c000c0 0 71.4%,#c00000 0 85.68%,#0000c0 0) top/100% 70% no-repeat,linear-gradient(90deg,#0000c0 0 14.28%,#111 0 28.56%,#c000c0 0 42.84%,#111 0 57.12%,#00c0c0 0 71.4%,#111 0 85.68%,#c0c0c0 0) 0 72%/100% 10% no-repeat,#101010;display:flex;align-items:center;justify-content:center;z-index:1}
@@ -50,12 +52,21 @@ body.fs{overflow:hidden}body.fs #wrap{position:fixed;inset:0;z-index:50}
 #snd{position:absolute;left:50%;bottom:11cqw;transform:translateX(-50%);z-index:9;background:#fff;color:#111;border:.3cqw solid var(--ac);padding:1cqw 3cqw;font-size:2.4cqw;border-radius:5cqw;display:none;cursor:pointer;animation:bl 1.4s infinite;white-space:nowrap}
 #fsb{position:absolute;right:1.5cqw;bottom:7cqw;z-index:9;width:5cqw;height:5cqw;background:#000a;color:#fff;border:.2cqw solid #fff;border-radius:1cqw;font-size:3cqw;cursor:pointer;opacity:0;transition:opacity .3s}
 #fsb.on{opacity:1}
+#bgd{position:absolute;inset:0;background:radial-gradient(circle at 15% 8%,#ff2d4a66,#0000 38%),radial-gradient(circle at 92% 92%,#19e3d655,#0000 40%),radial-gradient(#ffffff26 1.3px,#0000 1.6px) 0 0/1.8cqw 1.8cqw,linear-gradient(135deg,#1b0612,#0a0a12 55%,#03161b);animation:dots 14s linear infinite}
+@keyframes dots{to{background-position:0 0,0 0,3.6cqw 3.6cqw,0 0}}
+#bgd::before{content:"";position:absolute;width:150%;height:9cqw;left:-25%;bottom:-2cqw;background:var(--ac);transform:rotate(-6deg);box-shadow:0 -1.2cqw 0 #fff,0 -2.2cqw 0 var(--cy)}
+.fr #vw{left:5cqw;top:7.5cqw;width:76cqw;height:42.75cqw;border:.6cqw solid #fff;box-shadow:1.2cqw 1.2cqw 0 var(--ac),-.5cqw -.5cqw 0 var(--cy),0 2cqw 5cqw #000}
+#side{position:absolute;right:0;top:0;bottom:0;width:19cqw;display:flex;align-items:center;justify-content:center;z-index:2}
+#vt{writing-mode:vertical-rl;font-size:7.5cqw;line-height:1.15;letter-spacing:.5cqw}
+.fr .logo{top:1.2cqw;left:5cqw;flex-direction:row;align-items:center;gap:1.5cqw}
+.fr #lt{left:7cqw;right:22cqw;bottom:9cqw}
+.fr #bn{left:5cqw;right:auto;width:76cqw;top:9cqw}
 </style></head><body>
-<div id="wrap"><div id="stage">
- <div id="yt"></div>
- <div class="ov" id="off"><div>しばらくお待ちください<small id="offt">STAND BY · A LIVE</small></div></div>
- <div class="ov" id="vg"></div>
- <div class="ov"><div class="logo"><b id="chan">A LIVE</b><span id="prog">A LIVE SPECIAL</span></div>
+<div id="wrap"><div id="stage" class="fr">
+ <div id="bgd"></div>
+ <div id="vw"><div id="yt"></div><div class="ov" id="off"><div>しばらくお待ちください<small id="offt"></small></div></div><div class="ov" id="vg"></div></div>
+ <div id="side"><div class="tp" id="vt" data-t="生放送">生放送</div></div>
+ <div class="ov"><div class="logo"><b id="chan">A LIVE</b><span id="prog" style="display:none"></span></div>
   <div id="rt"><span id="badge">生放送</span><span class="t" id="clk">--:--:--</span></div>
   <div id="bn"><i>速報</i><span id="bnt"></span></div>
   <div id="lt"><div class="tp" id="lt1"></div><div class="tp" id="lt2"></div></div>
@@ -72,16 +83,16 @@ body.fs{overflow:hidden}body.fs #wrap{position:fixed;inset:0;z-index:50}
 let P=null,ready=false,st=null,vid=null,sound=false,introT=null,uiT=null;
 const msg=t=>$('offt').textContent=t;
 const DEF='A LIVE をご覧いただきありがとうございます ・ Ado Special Broadcast ・ まもなく放送開始';
-function onYouTubeIframeAPIReady(){if(P)return;P=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{controls:0,disablekb:1,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,fs:0,cc_load_policy:0,mute:1,autoplay:1},events:{onReady:()=>{ready=true;P.mute();sync()},onError:e=>{$('off').style.display='flex';msg('Video tidak bisa diputar (kode '+e.data+'). 101/150 = embed dimatikan')}}})}
+function onYouTubeIframeAPIReady(){if(P)return;P=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{controls:0,disablekb:1,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,fs:0,cc_load_policy:0,mute:1,autoplay:1},events:{onStateChange:()=>{try{P.unloadModule('captions')}catch(e){}},onReady:()=>{ready=true;P.mute();try{P.unloadModule('captions')}catch(e){}sync()},onError:e=>{$('off').style.display='flex';msg('Video tidak bisa diputar (kode '+e.data+'). 101/150 = embed dimatikan')}}})}
 function snd(){if(!ready||sound)return;sound=true;P.unMute();P.setVolume(100);if(st&&st.playing)P.playVideo();$('snd').style.display='none'}
 ['click','touchend'].forEach(e=>document.addEventListener(e,snd));
 const T=(e,t)=>{e.textContent=t||'';e.dataset.t=t||'';e.style.display=t?'block':'none'};
 setInterval(()=>$('clk').textContent=new Date(now()).toTimeString().slice(0,8),500);
 function ui(){
  theme(st.st);const c=st.st||{};
- $('badge').style.display=c.live===false?'none':'block';$('chan').textContent=c.channel||'A LIVE';$('prog').textContent=c.prog||'A LIVE SPECIAL';
+ $('badge').style.display=c.live===false?'none':'block';$('chan').textContent=c.channel||'A LIVE';$('prog').textContent=c.prog||'';$('prog').style.display=c.prog?'block':'none';$('stage').classList.toggle('fr',c.frame!==false);
  const l=st.lt||{};T($('lt1'),l.title);T($('lt2'),l.sub);$('lt').classList.toggle('on',!!l.on);
- const t=st.tk||{};$('tk').style.display=(st.tk?t.on:true)?'flex':'none';$('tkt').textContent=t.text||DEF;$('tkt').style.animationDuration=(t.speed||20)+'s';
+ const t=st.tk||{};$('tk').style.display=t.on?'flex':'none';$('tkt').textContent=t.text||'';$('tkt').style.animationDuration=(t.speed||20)+'s';
  const b=st.bn||{};$('bnt').textContent=b.text||'';$('bn').classList.toggle('on',!!b.on);
  $('snd').style.display=(st.videoId&&!sound)?'block':'none';
  const i=st.intro;clearTimeout(introT);
@@ -99,7 +110,6 @@ function sync(){
  else{if(ps===1)P.pauseVideo();if(Math.abs(cur-tgt)>1)P.seekTo(tgt,true)}
 }
 if(location.protocol==='file:')msg('Buka lewat http/https (GitHub Pages), bukan file://');
-db.ref('.info/connected').on('value',s=>{if(!st)msg(s.val()?'Terhubung · menunggu operator':'Menghubungkan ke server…')});
 setTimeout(()=>{if(!st)msg('Gagal terhubung. Jalankan cek.html')},8000);
 S.on('value',s=>{st=s.val()||{};ui();sync()},e=>msg('Error '+e.code+' · cek rules Firebase'));
 setInterval(sync,3000);
