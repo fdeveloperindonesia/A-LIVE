@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A LIVE - Cek Koneksi</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0a0a0c;color:#fff;max-width:760px;margin:auto;padding:20px;font-size:18px}
+h1{color:#e8112d}.b{padding:12px 14px;border-radius:6px;margin:10px 0;background:#15151a;border-left:6px solid #555}
+.ok{border-color:#2ecc71}.no{border-color:#e8112d}.wr{border-color:#f1c40f}code{background:#000;padding:2px 6px;word-break:break-all;display:block;margin-top:6px;color:#19e3d6}
+</style></head><body>
+<h1>A LIVE · Cek Koneksi</h1><div id="o"></div>
+<script src="firebase-config.js"></script>
+<script>
+const o=document.getElementById('o');
+const add=(t,c,x)=>{const d=document.createElement('div');d.className='b '+c;d.innerHTML=t+(x?'<code>'+x+'</code>':'');o.appendChild(d)};
+(async()=>{
+ if(location.protocol==='file:')add('Halaman dibuka lewat <b>file://</b>. Upload ke GitHub Pages dulu, jangan klik dua kali filenya.','wr');
+ const C=window.FIREBASE_CONFIG;
+ if(!C){add('File <b>firebase-config.js</b> tidak terbaca. Pastikan ada di folder yang sama.','no');return}
+ const p=C.projectId,c=[C.databaseURL,`https://${p}-default-rtdb.firebaseio.com`,`https://${p}-default-rtdb.asia-southeast1.firebasedatabase.app`,`https://${p}-default-rtdb.europe-west1.firebasedatabase.app`].filter((u,i,a)=>u&&a.indexOf(u)===i);
+ add('Project: <b>'+p+'</b>. Mengecek '+c.length+' alamat database...','wr');
+ let found=null;
+ for(const u of c){
+  let r;try{r=await fetch(u+'/alive/state.json')}catch(e){add('Tidak bisa dihubungi: '+u,'no');continue}
+  if(r.status==404){add('Tidak ada database di: '+u,'no');continue}
+  found={u,read:r.status};break}
+ if(!found){add('<b>Realtime Database belum ada.</b> Di Firebase Console buka <b>Build → Realtime Database → Create Database</b>. Jangan Firestore, itu beda. Setelah dibuat, buka halaman ini lagi.','no');return}
+ add('Database ditemukan di:'+(found.read==401?' (tapi rules menolak baca)':''),found.read==200?'ok':'wr',found.u);
+ if(found.read!=200){add('<b>Rules menolak.</b> Buka tab <b>Rules</b>, tempel rules dari chat, klik <b>Publish</b>, lalu muat ulang halaman ini.','no');return}
+ let w;try{w=await fetch(found.u+'/alive/viewers/_cek.json',{method:'PUT',body:'1'});await fetch(found.u+'/alive/viewers/_cek.json',{method:'DELETE'})}catch(e){w={status:0}}
+ if(w.status!=200){add('<b>Boleh baca, tapi tidak boleh menulis.</b> Rules belum benar. Tempel rules dari chat dan klik <b>Publish</b>.','no');return}
+ add('<b>Baca dan tulis OK.</b>','ok');
+ if(found.u!==C.databaseURL)add('<b>Alamat di firebase-config.js salah.</b> Ganti baris <b>databaseURL</b> menjadi ini, lalu upload ulang:','no','databaseURL: "'+found.u+'",');
+ else add('Semua benar. <b>Server siap.</b> Kalau video masih tidak jalan, masalahnya di videonya (embed dimatikan) atau belum klik "Klik untuk masuk" di halaman penonton.','ok');
+})();
+</script></body></html>
